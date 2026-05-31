@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState, useRef } from "react"
 import { siteConfig } from "@/content/site"
-import { CloudinaryImage } from "@/components/ui/cloudinary-image"
+import Image from "next/image"
 
 interface LoadingScreenProps {
   onComplete: () => void
@@ -58,6 +58,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
   const [dotFrame, setDotFrame] = useState(0)
 
   const canvasRef    = useRef<HTMLCanvasElement>(null)
+  const videoRef     = useRef<HTMLVideoElement>(null)
   const animFrameRef = useRef<number>(0)
   const particlesRef = useRef<Particle[]>([])
 
@@ -68,6 +69,22 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
   const givenName  = parts[0]
   const middleName = parts.length > 2 ? parts[1] : ""
   const familyName = parts[parts.length - 1]
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const sync = () => {
+      if (mq.matches) {
+        video.pause()
+      } else {
+        video.play().catch(() => {})
+      }
+    }
+    sync()
+    mq.addEventListener("change", sync)
+    return () => mq.removeEventListener("change", sync)
+  }, [])
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -170,6 +187,31 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
       aria-label="Loading invitation"
       style={{ backgroundColor: "#FFFFFF" }}
     >
+      {/* ── Subtle sky video background ── */}
+      <div
+        className="absolute inset-0 overflow-hidden pointer-events-none motion-reduce:hidden"
+        aria-hidden
+      >
+        <video
+          ref={videoRef}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          className="absolute inset-0 h-full w-full object-cover opacity-[0.26] sm:opacity-[0.30]"
+        >
+          <source src="/decoration/background.mp4" type="video/mp4" />
+        </video>
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.38) 45%, rgba(255,255,255,0.48) 100%)",
+          }}
+        />
+      </div>
+
       {/* ── Center spotlight — identical to Hero ── */}
       <div className="absolute inset-0 pointer-events-none" style={{
         background: "radial-gradient(ellipse 72% 65% at 50% 48%, rgba(255,255,255,0.68) 0%, transparent 72%)",
@@ -227,6 +269,41 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
           }} aria-hidden />
         ))}
 
+      {/* ── Corner decorations — flush to edges, no crop ── */}
+      <Image
+        src="/decoration/corner-left-top-removebg-preview.png"
+        alt=""
+        width={280}
+        height={280}
+        className="absolute top-0 left-0 z-[1] m-0 p-0 pointer-events-none select-none w-28 sm:w-40 md:w-52 lg:w-60 h-auto object-left-top"
+        aria-hidden
+        priority
+      />
+      <Image
+        src="/decoration/corner-right-top-removebg-preview.png"
+        alt=""
+        width={280}
+        height={280}
+        className="absolute top-0 right-0 z-[1] m-0 p-0 pointer-events-none select-none w-28 sm:w-40 md:w-52 lg:w-60 h-auto object-right-top"
+        aria-hidden
+        priority
+      />
+      <Image
+        src="/decoration/corner-left-bottom-removebg-preview.png"
+        alt=""
+        width={280}
+        height={280}
+        className="absolute bottom-0 left-0 z-[1] m-0 p-0 pointer-events-none select-none w-28 sm:w-40 md:w-52 lg:w-60 h-auto object-left-bottom"
+        aria-hidden
+      />
+      <Image
+        src="/decoration/corner-right-bottom-removebg-preview.png"
+        alt=""
+        width={280}
+        height={280}
+        className="absolute bottom-0 right-0 z-[1] m-0 p-0 pointer-events-none select-none w-28 sm:w-40 md:w-52 lg:w-60 h-auto object-right-bottom"
+        aria-hidden
+      />
 
       {/* ════════════════════════════════════════════
           Full-height spread layout — 3 sections
@@ -253,20 +330,20 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
               background: "radial-gradient(circle, rgba(210,185,150,0.22) 0%, transparent 65%)",
               filter: "blur(14px)",
             }} />
-            <CloudinaryImage
+            <Image
               src={siteConfig.couple.monogram}
               alt="Monogram"
               width={160} height={160}
               className="h-16 w-16 sm:h-20 sm:w-20 object-contain object-center relative"
-              style={{
-                filter: "brightness(0) sepia(1) saturate(0.18) brightness(1.35)",
-                opacity: 0.85,
-              }}
+              // style={{
+              //   filter: "brightness(0) sepia(1) saturate(0.18) brightness(1.35)",
+              //   opacity: 0.85,
+              // }}
               priority
             />
           </div>
 
-          <p style={{
+          {/* <p style={{
             ...vis(1, "0.3s"),
             fontFamily: '"Cinzel", serif',
             fontWeight: 700,
@@ -277,7 +354,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
             textShadow: "0 1px 8px rgba(28,48,80,0.10)",
           }}>
             Holy Baptism
-          </p>
+          </p> */}
         </div>
 
         {/* ── Flex spacer pushes name to center ── */}

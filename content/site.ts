@@ -1,77 +1,77 @@
 export const siteConfig = {
   couple: {
-    bride: "Clarisse Mae Arnan Reyes",
-    brideNickname: "Macy",
-    groom: "Kenneth Erwin Brucelo Jose",
-    groomNickname: "Kenneth",
-    child: "Kaezar Isaiahnuel Gallardo",
-    childNickname: "King",
-    monogram:"/monogram/new-mongoram.png" ,//Ltryl
-    backgroundMusic:"/background_music/For This Child - Baby Dedication Song - Ken Blount.mp3",
-    parents: "Engr. Carl Kevin & Christine Marie Gallardo",
+    bride: "",
+    brideNickname: "",
+    groom: "",
+    groomNickname: "",
+    child: "ZevZion Ocharon Bautista",
+    childNickname: "Zev",
+    monogram:"/monogram/monogram.png" ,//Ltryl
+    backgroundMusic:"/background_music/One Piece _ Drums of Liberation x Overtaken (GEAR 5) [EPIC COVER] (mp3cut.net).mp3",
+    parents: "Federico & Gleancyn Valerie Goerge Bautista",
   },
   googleAPI:{
-    messageForm: "https://docs.google.com/forms/d/e/1FAIpQLSf2Fcojdr0e_YGsDJ57o18TCLorKbikJ9nYHxP4YoYZxwZCVA/formResponse", //done
-    message: "https://script.google.com/macros/s/AKfycbySmBAbDJxdKkOZgZmyXeLFUAFXwIvSaS977jpXpln55QqEFgB_JMQ4dYnUcoju6_61/exec",  //done
-    guestList: "https://script.google.com/macros/s/AKfycbwmdvcrI3ncACz2Q4o3nJ_ID0k1SzypIoTNy1kpoIxHazv_U_LrWc0y0lFfJNaBWDLs/exec",  //done
-    guestRequest: "https://script.google.com/macros/s/AKfycbzjdlkPc7YbvE61eVpHJLfEQOHzk5XvMUdybT7FBu6TSeWXHQbUYOaq3IKgf3RxFYsJ/exec",  //done
-    entourage: "https://script.google.com/macros/s/AKfycby5xxc-ROzVmY0H3XzTeocqhHKWqbEJ2ztAqSWq3pFGR6WeP2UxUdSCDQcGPV1GDOkS/exec", ///done
-    sponsors: "https://script.google.com/macros/s/AKfycbyUQ0oKOH_krrt7fAhS-sTZtz3xCqeaPNPblKRbiY002yC_UGeIpqT5f4jOAOen0ahc/exec",  //donee
-    weddingDetails: "https://script.google.com/macros/s/AKfycbzTqnFT9QwM1erY_wU2AgPBds0IZ87RLM-srVgIBqhlbEuYl9o4eONgqxqj2TCb9hYV/exec",  //done
+    messageForm: "https://docs.google.com/forms/d/e/1FAIpQLSdXyTdUlgHciCjucZb9WWMGfa016o4QDefY4rYLGCAZpbLDmQ/formResponse", //done
+    message: "https://script.google.com/macros/s/AKfycbySmBAbDJxdKkOZgZmyXeLFUAFXwIvSaS977jpXpln55QqEFgB_JMQ4dYnUcoju6_61/exec", 
+    guestList: "https://script.google.com/macros/s/AKfycbwmdvcrI3ncACz2Q4o3nJ_ID0k1SzypIoTNy1kpoIxHazv_U_LrWc0y0lFfJNaBWDLs/exec",  
+    guestRequest: "https://script.google.com/macros/s/AKfycbzjdlkPc7YbvE61eVpHJLfEQOHzk5XvMUdybT7FBu6TSeWXHQbUYOaq3IKgf3RxFYsJ/exec",  
+    entourage: "https://script.google.com/macros/s/AKfycby5xxc-ROzVmY0H3XzTeocqhHKWqbEJ2ztAqSWq3pFGR6WeP2UxUdSCDQcGPV1GDOkS/exec", 
+    sponsors: "https://script.google.com/macros/s/AKfycbyUQ0oKOH_krrt7fAhS-sTZtz3xCqeaPNPblKRbiY002yC_UGeIpqT5f4jOAOen0ahc/exec",  
+    weddingDetails: "https://script.google.com/macros/s/AKfycbzTqnFT9QwM1erY_wU2AgPBds0IZ87RLM-srVgIBqhlbEuYl9o4eONgqxqj2TCb9hYV/exec",  
 ////google share 
-    googleShare: "https://docs.google.com/spreadsheets/d/1SBfQNHq4k9d3QlsDpjUa1SxSSHEm-ZG2fwcvCZA3w5I/edit?usp=sharing", //done
+    googleShare: "https://docs.google.com/spreadsheets/d/1SBfQNHq4k9d3QlsDpjUa1SxSSHEm-ZG2fwcvCZA3w5I/edit?usp=sharing", 
   },
   wedding: {
-    date: "July 4, 2026",
-    time: "10:00 AM",
-    venue: "Cathedral of Our Lady of Arabia, Awali, Kingdom of Bahrain",
+    date: "August 29, 2026",
+    time: "10:30 AM",
+    venue: "St. Therese of the Child Jesus Parish - Dagupan City",
     tagline: "are getting married!",
     theme: "Our wedding palette is inspired by timeless elegance and warmth.Motif Colors: Champagne Gold, Soft Beige, Warm Soft Brown",
     motif: "#001F4B, #04396D, #015B97, #6497B2, #B2CDE0",
   },
   details: {
     rsvp: {
-      deadline: "JULY 4, 2026",
-      contact: "Kaezar Isaiahnuel Gallardo",
+      deadline: "AUGUST 29, 2026",
+      contact: "Kathryn Ocharon Bautista",
       phone: "+973 3999 9999",
     },
   },
   giftRegistry: {
     QR_1: {
       id: "Gcash",
-      src: "/QR/newGcash.png",
+      src: "/QR/pleaseProvideQR.png",
       label: "GCash",
-      accountNumber: "GCash: GE***L A** V.",
+      accountNumber: "Please provide QR code",
     },
     QR_2: {
       id: "PNB",
-      src: "/desktop_background/image00003.jpeg",
+      src: "/QR/pleaseProvideQR.png",
       label: "PNB",
-      accountNumber: "PNB Account",
+      accountNumber: "Please provide QR code",
     },
     QR_3: {
       id: "BenefitPay",
-      src: "/desktop_background/image00002.jpeg",
+      src: "/QR/pleaseProvideQR.png",
       label: "BenefitPay Transfer",
-      accountNumber: "BenefitPay",
+      accountNumber: "Please provide QR code",
     },
   },
   ceremony: {
-    location: "Cathedral of Our Lady of Arabia, Awali, Kingdom of Bahrain",
-    venue: "Cathedral of Our Lady of Arabia, Awali, Kingdom of Bahrain",
-    date: "July 4, 2026",
+    location: "St. Therese of the Child Jesus Parish - Dagupan City",
+    venue: "Rizal St, Downtown District, Dagupan City, Pangasinan",
+    date: "August 29, 2026",
     day: "Saturday",
-    time: "10:00 AM",
-    entourageTime: "8:00 AM",
-    guestsTime: "8:30 AM",
-    image: "/Details/ceremony.png",
+      time: "10:30 AM",
+      entourageTime: "10:00 AM",
+    guestsTime: "10:00 AM",
+    image: "/Details/newceremony.png",
   },
   reception: {
-    location: "Pinoy Turo Party Hall, UmAlhassam, Kingdom of Bahrain",
-    venue: "Pinoy Turo Party Hall, UmAlhassam, Kingdom of Bahrain",
+    location: "Kusina Men Laki Digno - Dagupan City",
+    venue: "TEBENG ROAD, Dagupan City, Philippines, 2400",
     date: "July 4, 2026",
     time: "11:30 AM",
-    image: ["/Details/reception.png","/Details/reception2.png"],
+    image: ["/Detailsnewreception.png","/Details/reception1.png"],
   },                          
   dressCode: {
       theme: "SEMI-FORMAL",
@@ -126,7 +126,7 @@ Now, as they prepare to say yes before God and the people they love most, Cather
   },
   snapShare: {
     googleDriveLink: "https://drive.google.com/drive/folders/1afJ-_8usKnZq41lE9GKq3H-fh5Hb_BxH?usp=sharing",
-    hashtag: ["#KaezarIsaiahnuelChristening","#KaezarIsaiahnuelChristeningCelebration"],
+    hashtag: ["#ZevZionChristening","#ZevZionChristeningCelebration"],
     instructions: "Please scan this QR Code, create a folder with your name and upload the photos and videos you have taken during our wedding reception. We are delighted to see your snaps too!",
   },
 }

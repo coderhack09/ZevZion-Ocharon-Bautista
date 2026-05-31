@@ -58,7 +58,7 @@ interface FAQItem {
 const faqItems: FAQItem[] = [
   {
     question: "When is the christening?",
-    answer: `Kaezar Isaiahnuel's christening will be held on ${siteConfig.ceremony.date} (${siteConfig.ceremony.day}). It is a day we have been joyfully anticipating, and we cannot wait to celebrate this sacred milestone with you.`,
+    answer: `${siteConfig.couple.child.trim().split(" ")[0]}'s christening will be held on ${siteConfig.ceremony.date} (${siteConfig.ceremony.day}). It is a day we have been joyfully anticipating, and we cannot wait to celebrate this sacred milestone with you.`,
   },
   {
     question: "What time should I arrive?",
@@ -90,7 +90,7 @@ const faqItems: FAQItem[] = [
   },
   {
     question: "What gifts are appropriate for a christening?",
-    answer: `Your presence and prayers are the greatest gifts you could bring to this celebration. However, if you wish to give a gift, a monetary gift or a meaningful keepsake for Kaezar Isaiahnuel would be humbly and gratefully appreciated.\n\nPlease refer to the Gift Guide section of this invitation for more details.`,
+    answer: `Your presence and prayers are the greatest gifts you could bring to this celebration. However, if you wish to give a gift, a monetary gift or a meaningful keepsake for ${siteConfig.couple.child.trim().split(" ")[0]} would be humbly and gratefully appreciated.\n\nPlease refer to the Gift Guide section of this invitation for more details.`,
   },
   {
     question: "Unplugged Ceremony — Eyes Up, Hearts Open",
@@ -110,7 +110,7 @@ const faqItems: FAQItem[] = [
   },
   {
     question: "When is the appropriate time to leave?",
-    answer: `We lovingly prepared this celebration for everyone to enjoy from start to finish. We humbly request that you stay with us until the program ends.\n\nLet's laugh together, take photos, share stories, and make beautiful memories — the kind that Kaezar Isaiahnuel will one day look back on with joy.`,
+    answer: `We lovingly prepared this celebration for everyone to enjoy from start to finish. We humbly request that you stay with us until the program ends.\n\nLet's laugh together, take photos, share stories, and make beautiful memories — the kind that ${siteConfig.couple.child.trim().split(" ")[0]} will one day look back on with joy.`,
   },
   {
     question: "What if I have dietary restrictions or allergies?",
@@ -118,7 +118,7 @@ const faqItems: FAQItem[] = [
   },
   {
     question: "How can I help the family celebrate this beautiful day?",
-    answer: `• Pray with us for God's continued grace and blessing upon Kaezar Isaiahnuel and our family.\n\n• RSVP as soon as possible once your schedule is confirmed.\n\n• Dress in accordance with the christening motif.\n\n• Arrive on time so we may begin together.\n\n• Please keep the ceremony unplugged — phones down, hearts open.\n\n• Follow the seating arrangement at the reception.\n\n• Stay until the end of the program.\n\n• Join the activities, enjoy the food, and celebrate with us wholeheartedly!`,
+    answer: `• Pray with us for God's continued grace and blessing upon ${siteConfig.couple.child.trim().split(" ")[0]} and our family.\n\n• RSVP as soon as possible once your schedule is confirmed.\n\n• Dress in accordance with the christening motif.\n\n• Arrive on time so we may begin together.\n\n• Please keep the ceremony unplugged — phones down, hearts open.\n\n• Follow the seating arrangement at the reception.\n\n• Stay until the end of the program.\n\n• Join the activities, enjoy the food, and celebrate with us wholeheartedly!`,
   },
 ]
 
@@ -154,10 +154,10 @@ export function FAQ() {
 
       {/* ── Corner floral decorations ── */}
       <div className="absolute inset-0 pointer-events-none z-[1]" aria-hidden>
-        <Image src="/decoration/left-top-removebg-preview.png"    alt="" width={200} height={200} className="absolute top-0 left-0  w-auto h-auto max-w-[100px] sm:max-w-[145px] md:max-w-[190px] opacity-40" />
-        <Image src="/decoration/right-top-removebg-preview.png"   alt="" width={200} height={200} className="absolute top-0 right-0 w-auto h-auto max-w-[100px] sm:max-w-[145px] md:max-w-[190px] opacity-40" />
-        <Image src="/decoration/bottom-left-removebg-preview.png"  alt="" width={200} height={200} className="absolute bottom-0 left-0  w-auto h-auto max-w-[100px] sm:max-w-[145px] md:max-w-[190px] opacity-40" />
-        <Image src="/decoration/bottom-right-removebg-preview.png" alt="" width={200} height={200} className="absolute bottom-0 right-0 w-auto h-auto max-w-[100px] sm:max-w-[145px] md:max-w-[190px] opacity-40" />
+      <Image src="/decoration/map-left-top-removebg-preview.png"   alt="" width={480} height={480} className="absolute top-0 left-0 pointer-events-none select-none w-28 sm:w-40 md:w-52 lg:w-60" aria-hidden priority />
+      <Image src="/decoration/map-right-top-removebg-preview.png"  alt="" width={480} height={480} className="absolute top-0 right-0 pointer-events-none select-none w-28 sm:w-40 md:w-52 lg:w-60" aria-hidden priority />
+      <Image src="/decoration/map-left-bottom-removebg-preview.png"  alt="" width={480} height={480} className="absolute bottom-0 left-0 pointer-events-none select-none w-28 sm:w-40 md:w-52 lg:w-60" aria-hidden />
+      <Image src="/decoration/map-right-bottom-removebg-preview.png" alt="" width={480} height={480} className="absolute bottom-0 right-0 pointer-events-none select-none w-28 sm:w-40 md:w-52 lg:w-60" aria-hidden />
       </div>
 
       <div className="relative z-10 py-12 sm:py-16 md:py-20">

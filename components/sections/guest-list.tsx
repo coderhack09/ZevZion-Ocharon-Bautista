@@ -506,6 +506,7 @@ export function GuestList() {
   return (
     <Section id="guest-list" className="relative z-30 py-6 sm:py-10 md:py-12 lg:py-16 overflow-visible" bgColor="none">
       {/* Section background — aligned with entourage.tsx */}
+      
       <div className="absolute inset-0 -z-10" style={{ background: "#FFFFFF" }} />
       <div className="absolute inset-0 -z-10 pointer-events-none" style={{
         background: "radial-gradient(ellipse 55% 45% at 50% 30%, rgba(255,255,255,0.95) 0%, rgba(248,250,252,0.6) 45%, transparent 75%)",

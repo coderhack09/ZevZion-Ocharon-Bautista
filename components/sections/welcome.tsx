@@ -244,7 +244,7 @@ export function Welcome() {
               lineHeight: 1.2,
               letterSpacing: "0.02em",
             }}>
-              The Galardo Family
+              The Bautista Family
             </p>
 
           </div>

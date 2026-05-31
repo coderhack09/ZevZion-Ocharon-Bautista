@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react"
 import { Heart, RefreshCw, TrendingUp, Users, Calendar, Crown } from "lucide-react"
 import Image from "next/image"
+import { siteConfig } from "@/content/site"
 
 // ── Palette — aligned with entourage.tsx ──────────────────────────────────────
 const DARK_NAVY = "#1C3050"
@@ -179,10 +180,10 @@ export function BookOfGuests() {
 
       {/* ── Corner floral decorations ── */}
       <div className="absolute inset-0 pointer-events-none z-[1]" aria-hidden>
-        <Image src="/decoration/left-top-removebg-preview.png"    alt="" width={200} height={200} className="absolute top-0 left-0  w-auto h-auto max-w-[100px] sm:max-w-[145px] md:max-w-[190px] opacity-40" />
-        <Image src="/decoration/right-top-removebg-preview.png"   alt="" width={200} height={200} className="absolute top-0 right-0 w-auto h-auto max-w-[100px] sm:max-w-[145px] md:max-w-[190px] opacity-40" />
-        <Image src="/decoration/bottom-left-removebg-preview.png"  alt="" width={200} height={200} className="absolute bottom-0 left-0  w-auto h-auto max-w-[100px] sm:max-w-[145px] md:max-w-[190px] opacity-40" />
-        <Image src="/decoration/bottom-right-removebg-preview.png" alt="" width={200} height={200} className="absolute bottom-0 right-0 w-auto h-auto max-w-[100px] sm:max-w-[145px] md:max-w-[190px] opacity-40" />
+      <Image src="/decoration/map-left-top-removebg-preview.png"   alt="" width={480} height={480} className="absolute top-0 left-0 pointer-events-none select-none w-28 sm:w-40 md:w-52 lg:w-60" aria-hidden priority />
+      <Image src="/decoration/map-right-top-removebg-preview.png"  alt="" width={480} height={480} className="absolute top-0 right-0 pointer-events-none select-none w-28 sm:w-40 md:w-52 lg:w-60" aria-hidden priority />
+      <Image src="/decoration/map-left-bottom-removebg-preview.png"  alt="" width={480} height={480} className="absolute bottom-0 left-0 pointer-events-none select-none w-28 sm:w-40 md:w-52 lg:w-60" aria-hidden />
+      <Image src="/decoration/map-right-bottom-removebg-preview.png" alt="" width={480} height={480} className="absolute bottom-0 right-0 pointer-events-none select-none w-28 sm:w-40 md:w-52 lg:w-60" aria-hidden />
       </div>
 
       {/* ── Section header — aligned with entourage ── */}
@@ -223,7 +224,7 @@ export function BookOfGuests() {
           maxWidth: "32rem",
           margin: "0.75rem auto 0",
         }}>
-          Meet the cherished souls joining us in blessing Kaezar — your presence makes our day truly complete.
+          Meet the cherished souls joining us in blessing {siteConfig.couple.child.trim().split(" ")[0]} — your presence makes our day truly complete.
         </p>
       </div>
 

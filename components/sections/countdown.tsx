@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Section } from "@/components/section"
 import { motion } from "motion/react"
 import { siteConfig } from "@/content/site"
@@ -213,8 +213,25 @@ export function Countdown() {
 
   const [timeLeft, setTimeLeft] = useState<TimeLeft>({ days: 0, hours: 0, minutes: 0, seconds: 0 })
   const [mounted,  setMounted]  = useState(false)
+  const videoRef = useRef<HTMLVideoElement>(null)
 
   useEffect(() => { setMounted(true) }, [])
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const sync = () => {
+      if (mq.matches) {
+        video.pause()
+      } else {
+        video.play().catch(() => {})
+      }
+    }
+    sync()
+    mq.addEventListener("change", sync)
+    return () => mq.removeEventListener("change", sync)
+  }, [])
 
   useEffect(() => {
     const tick = () => {
@@ -243,6 +260,32 @@ export function Countdown() {
     >
       {/* ── Hero background layers ── */}
       <div className="absolute inset-0 -z-10" style={{ background: "#FFFFFF" }} />
+
+      {/* ── Subtle sky video background ── */}
+      <div
+        className="absolute inset-0 -z-10 overflow-hidden pointer-events-none motion-reduce:hidden"
+        aria-hidden
+      >
+        <video
+          ref={videoRef}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          className="absolute inset-0 h-full w-full object-cover opacity-[0.26] sm:opacity-[0.30]"
+        >
+          <source src="/decoration/background.mp4" type="video/mp4" />
+        </video>
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.38) 45%, rgba(255,255,255,0.48) 100%)",
+          }}
+        />
+      </div>
+
       <div className="absolute inset-0 -z-10 pointer-events-none" style={{
         background: "radial-gradient(ellipse 72% 65% at 50% 48%, rgba(255,255,255,0.68) 0%, transparent 72%)",
       }} />
@@ -268,10 +311,15 @@ export function Countdown() {
       ))}
 
       {/* Corner florals — subtle */}
-      <Image src="/decoration/left-top-removebg-preview.png" alt="" width={200} height={200} aria-hidden
+      {/* <Image src="/decoration/left-top-removebg-preview.png" alt="" width={200} height={200} aria-hidden
         className="absolute top-0 left-0 pointer-events-none select-none z-[1] w-24 sm:w-36 md:w-44 opacity-35" />
       <Image src="/decoration/right-top-removebg-preview.png" alt="" width={200} height={200} aria-hidden
-        className="absolute top-0 right-0 pointer-events-none select-none z-[1] w-24 sm:w-36 md:w-44 opacity-35" />
+        className="absolute top-0 right-0 pointer-events-none select-none z-[1] w-24 sm:w-36 md:w-44 opacity-35" /> */}
+
+<Image src="/decoration/left-top.png"   alt="" width={280} height={280} className="absolute top-0 left-0 pointer-events-none select-none w-28 sm:w-40 md:w-52 lg:w-60" aria-hidden priority />
+      <Image src="/decoration/right-top.png"  alt="" width={280} height={280} className="absolute top-0 right-0 pointer-events-none select-none w-28 sm:w-40 md:w-52 lg:w-60" aria-hidden priority />
+      <Image src="/decoration/left-bottom.png"  alt="" width={280} height={280} className="absolute bottom-0 left-0 pointer-events-none select-none w-28 sm:w-40 md:w-52 lg:w-60" aria-hidden />
+      <Image src="/decoration/right-bottom.png" alt="" width={280} height={280} className="absolute bottom-0 right-0 pointer-events-none select-none w-28 sm:w-40 md:w-52 lg:w-60" aria-hidden />
 
       {/* ── Main content — Hero layout ── */}
       <div className="relative z-10 flex flex-col items-center text-center w-full max-w-sm mx-auto px-6">

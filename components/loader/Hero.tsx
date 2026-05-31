@@ -1,6 +1,7 @@
 "use client"
 
-import React from "react"
+import React, { useEffect, useRef } from "react"
+import Image from "next/image"
 import { siteConfig } from "@/content/site"
 import { FadeIn } from "./FadeIn"
 
@@ -10,17 +11,70 @@ interface HeroProps {
 }
 
 export const Hero: React.FC<HeroProps> = ({ onOpen, visible }) => {
+  const videoRef = useRef<HTMLVideoElement>(null)
+
   const parts      = siteConfig.couple.child.trim().split(" ")
   const givenName  = parts[0]       // Kaezar
   const middleName = parts[1] ?? "" // Isaiahnuel
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const sync = () => {
+      if (mq.matches) {
+        video.pause()
+      } else {
+        video.play().catch(() => {})
+      }
+    }
+    sync()
+    mq.addEventListener("change", sync)
+    return () => mq.removeEventListener("change", sync)
+  }, [])
 
   return (
     <div
       className={`fixed inset-0 z-30 flex items-center justify-center overflow-hidden transition-all duration-1000 ${
         visible ? "opacity-100 visible" : "opacity-0 invisible pointer-events-none"
       }`}
+      style={{ backgroundColor: "#FFFFFF" }}
     >
+      {/* ── Subtle sky video background ── */}
+      <div
+        className="absolute inset-0 overflow-hidden pointer-events-none motion-reduce:hidden"
+        aria-hidden
+      >
+        <video
+          ref={videoRef}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          className="absolute inset-0 h-full w-full object-cover opacity-[0.26] sm:opacity-[0.30]"
+        >
+          <source src="/decoration/background.mp4" type="video/mp4" />
+        </video>
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.38) 45%, rgba(255,255,255,0.48) 100%)",
+          }}
+        />
+      </div>
 
+      {/* Left half visible — flush bottom-left; right half off-screen, no bottom/right crop */}
+      <Image
+        src="/decoration/backgroundimge.png"
+        alt=""
+        width={500}
+        height={500}
+        className="absolute bottom-0 left-0 z-0 block h-[100dvh] w-auto max-w-none opacity-[0.18] sm:opacity-[0.22]"
+        aria-hidden
+        priority
+      />
 
       {/* ── Center spotlight — lifts content off background ── */}
       <div
@@ -205,7 +259,11 @@ export const Hero: React.FC<HeroProps> = ({ onOpen, visible }) => {
                 textShadow: "0 1px 8px rgba(28,48,80,0.10)",
               }}
             >
-              Holy Baptism
+              Holy Baptism 
+              <br />
+              &amp; 
+              <br />
+              1st Birthday Celebration
             </div>
 
             {/* Right olive branch (mirrored) */}

@@ -295,10 +295,10 @@ export function Entourage() {
       >
         {/* Corner florals */}
         <div className="absolute inset-0 pointer-events-none z-[1]" aria-hidden>
-          <Image src="/decoration/left-top-removebg-preview.png"    alt="" width={180} height={180} className="absolute top-0 left-0  w-auto h-auto max-w-[100px] sm:max-w-[140px] md:max-w-[180px] opacity-40" />
-          <Image src="/decoration/right-top-removebg-preview.png"   alt="" width={180} height={180} className="absolute top-0 right-0 w-auto h-auto max-w-[100px] sm:max-w-[140px] md:max-w-[180px] opacity-40" />
-          <Image src="/decoration/bottom-left-removebg-preview.png"  alt="" width={180} height={180} className="absolute bottom-0 left-0  w-auto h-auto max-w-[100px] sm:max-w-[140px] md:max-w-[180px] opacity-40" />
-          <Image src="/decoration/bottom-right-removebg-preview.png" alt="" width={180} height={180} className="absolute bottom-0 right-0 w-auto h-auto max-w-[100px] sm:max-w-[140px] md:max-w-[180px] opacity-40" />
+        <Image src="/decoration/left-top.png"   alt="" width={280} height={280} className="absolute top-0 left-0 pointer-events-none select-none w-28 sm:w-40 md:w-52 lg:w-60" aria-hidden priority />
+      <Image src="/decoration/right-top.png"  alt="" width={280} height={280} className="absolute top-0 right-0 pointer-events-none select-none w-28 sm:w-40 md:w-52 lg:w-60" aria-hidden priority />
+      <Image src="/decoration/left-bottom.png"  alt="" width={280} height={280} className="absolute bottom-0 left-0 pointer-events-none select-none w-28 sm:w-40 md:w-52 lg:w-60" aria-hidden />
+      <Image src="/decoration/right-bottom.png" alt="" width={280} height={280} className="absolute bottom-0 right-0 pointer-events-none select-none w-28 sm:w-40 md:w-52 lg:w-60" aria-hidden />
         </div>
 
         {/* ── Section header ──────────────────────────────────────────── */}

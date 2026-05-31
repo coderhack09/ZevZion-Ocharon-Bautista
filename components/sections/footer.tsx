@@ -144,10 +144,10 @@ export function Footer() {
 
       {/* ── Corner floral decorations ── */}
       <div className="absolute inset-0 pointer-events-none z-[1]" aria-hidden>
-        <Image src="/decoration/left-top-removebg-preview.png"    alt="" width={200} height={200} className="absolute top-0 left-0  w-auto h-auto max-w-[90px] sm:max-w-[130px] md:max-w-[170px] opacity-35" />
-        <Image src="/decoration/right-top-removebg-preview.png"   alt="" width={200} height={200} className="absolute top-0 right-0 w-auto h-auto max-w-[90px] sm:max-w-[130px] md:max-w-[170px] opacity-35" />
-        <Image src="/decoration/bottom-left-removebg-preview.png"  alt="" width={200} height={200} className="absolute bottom-0 left-0  w-auto h-auto max-w-[90px] sm:max-w-[130px] md:max-w-[170px] opacity-35" />
-        <Image src="/decoration/bottom-right-removebg-preview.png" alt="" width={200} height={200} className="absolute bottom-0 right-0 w-auto h-auto max-w-[90px] sm:max-w-[130px] md:max-w-[170px] opacity-35" />
+      <Image src="/decoration/map-left-top-removebg-preview.png"   alt="" width={480} height={480} className="absolute top-0 left-0 pointer-events-none select-none w-28 sm:w-40 md:w-52 lg:w-60" aria-hidden priority />
+      <Image src="/decoration/map-right-top-removebg-preview.png"  alt="" width={480} height={480} className="absolute top-0 right-0 pointer-events-none select-none w-28 sm:w-40 md:w-52 lg:w-60" aria-hidden priority />
+      <Image src="/decoration/map-left-bottom-removebg-preview.png"  alt="" width={480} height={480} className="absolute bottom-0 left-0 pointer-events-none select-none w-28 sm:w-40 md:w-52 lg:w-60" aria-hidden />
+      <Image src="/decoration/map-right-bottom-removebg-preview.png" alt="" width={480} height={480} className="absolute bottom-0 right-0 pointer-events-none select-none w-28 sm:w-40 md:w-52 lg:w-60" aria-hidden />
       </div>
 
       <div className="relative z-10">
@@ -456,7 +456,7 @@ export function Footer() {
             <div className="flex flex-col md:flex-row items-center justify-between gap-3 sm:gap-4 pb-2">
               <div className="text-center md:text-left">
                 <p style={{ fontFamily: '"Fahkwang", sans-serif', fontSize: "clamp(0.72rem, 2vw, 0.82rem)", color: NAVY_MUTE }}>
-                  © {year} — {parentNames} — crafted with love, prayers, and gratitude.
+                  © {year} — {siteConfig.couple.parents} — crafted with love, prayers, and gratitude.
                 </p>
                 <p style={{ fontFamily: '"Fahkwang", sans-serif', fontSize: "clamp(0.72rem, 2vw, 0.82rem)", color: NAVY_MUTE, opacity: 0.85, fontStyle: "italic", marginTop: "0.2rem" }}>
                   In celebration of {childName}&apos;s christening.

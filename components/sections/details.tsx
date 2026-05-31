@@ -49,6 +49,21 @@ function OrnamentDivider() {
   )
 }
 
+function SubtleImageBackground() {
+  return (
+    <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden>
+      <Image
+        src="/decoration/image.png"
+        alt=""
+        fill
+        sizes="(max-width: 768px) 100vw, 768px"
+        className="object-cover object-center opacity-[0.06] sm:opacity-[0.08]"
+      />
+      <div className="absolute inset-0" style={{ background: "rgba(255,255,255,0.82)" }} />
+    </div>
+  )
+}
+
 function SectionLabel({ text }: { text: string }) {
   return (
     <p style={{
@@ -103,6 +118,8 @@ function ReminderCard({ eyebrow, title, icon, children, index }: ReminderCardPro
         overflow: "hidden",
       }}
     >
+      <SubtleImageBackground />
+      <div className="relative z-[1]">
       <div className="absolute bottom-0 left-0 right-0" style={{
         height: "2px",
         background: "linear-gradient(to right, transparent, rgba(196,152,88,0.45), transparent)",
@@ -136,6 +153,7 @@ function ReminderCard({ eyebrow, title, icon, children, index }: ReminderCardPro
         </h4>
       </div>
       {children}
+      </div>
     </motion.div>
   )
 }
@@ -386,10 +404,10 @@ export function Details() {
 
       {/* Corner florals */}
       <div className="absolute inset-0 pointer-events-none z-[1]">
-        <Image src="/decoration/left-top-removebg-preview.png"    alt="" width={200} height={200} aria-hidden className="absolute top-0 left-0  w-auto h-auto max-w-[110px] sm:max-w-[155px] md:max-w-[200px] opacity-45" />
-        <Image src="/decoration/right-top-removebg-preview.png"   alt="" width={200} height={200} aria-hidden className="absolute top-0 right-0 w-auto h-auto max-w-[110px] sm:max-w-[155px] md:max-w-[200px] opacity-45" />
-        <Image src="/decoration/bottom-left-removebg-preview.png"  alt="" width={200} height={200} aria-hidden className="absolute bottom-0 left-0  w-auto h-auto max-w-[110px] sm:max-w-[155px] md:max-w-[200px] opacity-45" />
-        <Image src="/decoration/bottom-right-removebg-preview.png" alt="" width={200} height={200} aria-hidden className="absolute bottom-0 right-0 w-auto h-auto max-w-[110px] sm:max-w-[155px] md:max-w-[200px] opacity-45" />
+      <Image src="/decoration/map-left-top-removebg-preview.png"   alt="" width={480} height={480} className="absolute top-0 left-0 pointer-events-none select-none w-28 sm:w-40 md:w-52 lg:w-60" aria-hidden priority />
+      <Image src="/decoration/map-right-top-removebg-preview.png"  alt="" width={480} height={480} className="absolute top-0 right-0 pointer-events-none select-none w-28 sm:w-40 md:w-52 lg:w-60" aria-hidden priority />
+      <Image src="/decoration/map-left-bottom-removebg-preview.png"  alt="" width={480} height={480} className="absolute bottom-0 left-0 pointer-events-none select-none w-28 sm:w-40 md:w-52 lg:w-60" aria-hidden />
+      <Image src="/decoration/map-right-bottom-removebg-preview.png" alt="" width={480} height={480} className="absolute bottom-0 right-0 pointer-events-none select-none w-28 sm:w-40 md:w-52 lg:w-60" aria-hidden />
       </div>
 
       {/* ══════════════════════════════════════════════════════════════
@@ -440,7 +458,8 @@ export function Details() {
             border: "1.5px solid rgba(43,74,107,0.22)",
             boxShadow: "0 4px 24px rgba(43,74,107,0.08), 0 1px 0 rgba(255,255,255,0.55) inset",
           }}>
-          <div className="relative w-full h-56 sm:h-64 md:h-80 overflow-hidden">
+          <SubtleImageBackground />
+          <div className="relative z-[1] w-full h-56 sm:h-64 md:h-80 overflow-hidden">
             <Image src={siteConfig.ceremony.image} alt={siteConfig.ceremony.location} fill
               className="object-cover transition-transform duration-700 group-hover:scale-105"
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 768px" priority />
@@ -457,14 +476,7 @@ export function Details() {
               </p>
             </div>
           </div>
-          <div
-            className="p-4 sm:p-6 md:p-8"
-            style={{
-              background: "rgba(255,255,255,0.45)",
-              backdropFilter: "blur(8px)",
-              WebkitBackdropFilter: "blur(8px)",
-            }}
-          >
+          <div className="relative z-[1] p-4 sm:p-6 md:p-8">
             {renderDateBlock(siteConfig.ceremony.date, siteConfig.ceremony.day, siteConfig.ceremony.time)}
             {renderLocationBlock(ceremonyVenueName, ceremonyAddress, ceremonyMapsLink, "ceremony", ceremonyVenue)}
             <button onClick={() => window.open(ceremonyCalendarUrl, "_blank", "noopener,noreferrer")}
@@ -493,7 +505,8 @@ export function Details() {
             border: "1.5px solid rgba(43,74,107,0.22)",
             boxShadow: "0 4px 24px rgba(43,74,107,0.08), 0 1px 0 rgba(255,255,255,0.55) inset",
           }}>
-          <div className="relative w-full h-56 sm:h-64 md:h-80 overflow-hidden">
+          <SubtleImageBackground />
+          <div className="relative z-[1] w-full h-56 sm:h-64 md:h-80 overflow-hidden">
             {receptionImages.map((src, idx) => (
               <div key={src} className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${idx === currentReceptionImageIndex ? "opacity-100" : "opacity-0"}`}>
                 <Image src={src} alt={siteConfig.reception.venue} fill
@@ -521,14 +534,7 @@ export function Details() {
               </p>
             </div>
           </div>
-          <div
-            className="p-4 sm:p-6 md:p-8"
-            style={{
-              background: "rgba(255,255,255,0.45)",
-              backdropFilter: "blur(8px)",
-              WebkitBackdropFilter: "blur(8px)",
-            }}
-          >
+          <div className="relative z-[1] p-4 sm:p-6 md:p-8">
             <div className="text-center mb-5">
               <p style={{ fontFamily: '"Cinzel", serif', fontSize: "clamp(0.52rem, 1.9vw, 0.64rem)", letterSpacing: "0.40em", textTransform: "uppercase", color: "rgba(72,112,148,0.80)", marginBottom: "0.3rem", paddingRight: "0.40em" }}>
                 Starts at
@@ -545,7 +551,7 @@ export function Details() {
       {/* ══════════════════════════════════════════════════════════════
           DRESS CODE
       ══════════════════════════════════════════════════════════════ */}
-      <motion.div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 mb-12 sm:mb-16"
+      {/* <motion.div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 mb-12 sm:mb-16"
         custom={2} variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-40px" }}>
         <div className="text-center mb-6">
           <SectionLabel text="What to Wear" />
@@ -554,7 +560,7 @@ export function Details() {
         </div>
 
         <div
-          className="rounded-3xl overflow-hidden"
+          className="relative rounded-3xl overflow-hidden"
           style={{
             background: "rgba(255,255,255,0.30)",
             backdropFilter: "blur(14px)",
@@ -563,10 +569,11 @@ export function Details() {
             boxShadow: "0 4px 24px rgba(43,74,107,0.08), 0 1px 0 rgba(255,255,255,0.55) inset",
           }}
         >
-          <div className="grid grid-cols-1 sm:grid-cols-2">
+          <SubtleImageBackground />
+          <div className="relative z-[1] grid grid-cols-1 sm:grid-cols-2">
             <div
               className="p-5 sm:p-6 flex flex-col items-center text-center gap-3 border-b sm:border-b-0 sm:border-r"
-              style={{ background: "rgba(255,255,255,0.35)", borderColor: "rgba(43,74,107,0.12)" }}
+              style={{ borderColor: "rgba(43,74,107,0.12)" }}
             >
               <div className="w-12 h-12 rounded-full flex items-center justify-center border-2 shadow-sm" style={{ background: "rgba(196,152,88,0.10)", borderColor: "rgba(196,152,88,0.35)" }}>
                 <Shirt className="w-5 h-5" style={{ color: GOLD }} />
@@ -586,7 +593,6 @@ export function Details() {
 
             <div
               className="p-5 sm:p-6 flex flex-col items-center text-center gap-3"
-              style={{ background: "rgba(255,255,255,0.20)" }}
             >
               <div className="w-12 h-12 rounded-full flex items-center justify-center border-2 shadow-sm" style={{ background: "rgba(120,175,215,0.10)", borderColor: "rgba(43,74,107,0.22)" }}>
                 <Shirt className="w-5 h-5" style={{ color: NAVY }} />
@@ -607,23 +613,23 @@ export function Details() {
           </div>
 
           <div
-            className="p-4 sm:p-6 border-t"
-            style={{ background: "rgba(255,255,255,0.15)", borderColor: "rgba(43,74,107,0.12)" }}
+            className="relative z-[1] p-4 sm:p-6 border-t"
+            style={{ borderColor: "rgba(43,74,107,0.12)" }}
           >
-            {/* <div className="flex items-center justify-center gap-2 mb-4">
+            <div className="flex items-center justify-center gap-2 mb-4">
               <p className="garamond uppercase" style={{ fontSize: "clamp(0.52rem, 1.8vw, 0.64rem)", letterSpacing: "0.42em", color: STEEL }}>Color Reference</p>
-            </div> */}
-            {/* <div className="relative w-full aspect-[5/4] sm:aspect-[4/3] max-w-xl mx-auto rounded-xl overflow-hidden border" style={{ borderColor: GOLD_BORDER }}>
+            </div>
+            <div className="relative w-full aspect-[5/4] sm:aspect-[4/3] max-w-xl mx-auto rounded-xl overflow-hidden border" style={{ borderColor: GOLD_BORDER }}>
               <Image src={siteConfig.dressCode.guests.photo} alt="Guest attire palette" fill
                 className="object-contain bg-white/60 p-2 sm:p-3"
                 sizes="(max-width: 640px) 95vw, (max-width: 1024px) 85vw, 672px" />
-            </div> */}
-            {/* <p className="garamond text-center mt-4 leading-relaxed max-w-lg mx-auto" style={{ fontSize: "clamp(0.8rem, 2.5vw, 0.95rem)", color: `${NAVY}bb` }}>
+            </div>
+            <p className="garamond text-center mt-4 leading-relaxed max-w-lg mx-auto" style={{ fontSize: "clamp(0.8rem, 2.5vw, 0.95rem)", color: `${NAVY}bb` }}>
               {siteConfig.dressCode.guests.notes}
-            </p> */}
+            </p>
           </div>
         </div>
-      </motion.div>
+      </motion.div> */}
 
       {/* ══════════════════════════════════════════════════════════════
           GENTLE REMINDERS
@@ -685,7 +691,7 @@ export function Details() {
       <motion.div className="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 pb-6"
         custom={5} variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-40px" }}>
         <div
-          className="rounded-3xl p-6 sm:p-10 text-center overflow-hidden"
+          className="relative rounded-3xl p-6 sm:p-10 text-center overflow-hidden"
           style={{
             background: "rgba(255,255,255,0.30)",
             backdropFilter: "blur(14px)",
@@ -694,6 +700,8 @@ export function Details() {
             boxShadow: "0 4px 24px rgba(43,74,107,0.08), 0 1px 0 rgba(255,255,255,0.55) inset",
           }}
         >
+          <SubtleImageBackground />
+          <div className="relative z-[1]">
           <div className="flex items-center justify-center gap-3 mb-6">
             <div className="h-px w-12 sm:w-20" style={{ background: "linear-gradient(to left, rgba(196,152,88,0.45), transparent)" }} />
             <Heart className="w-5 h-5" fill={GOLD} style={{ color: GOLD, filter: "drop-shadow(0 0 6px rgba(196,152,88,0.35))" }} />
@@ -708,13 +716,14 @@ export function Details() {
             With love,
           </p>
           <p style={{ fontFamily: '"Cinzel", serif', fontWeight: 700, fontSize: "clamp(1.8rem, 7vw, 3.2rem)", color: DARK_NAVY, lineHeight: 1.1, marginTop: "0.25rem" }}>
-            Kaezar
+            {siteConfig.couple.child.trim().split(" ")[0]}
           </p>
 
           <div className="flex items-center justify-center gap-3 mt-6">
             <div className="h-px w-12 sm:w-20" style={{ background: "linear-gradient(to left, rgba(196,152,88,0.45), transparent)" }} />
             <ShieldCheck className="w-5 h-5" style={{ color: GOLD, opacity: 0.75 }} />
             <div className="h-px w-12 sm:w-20" style={{ background: "linear-gradient(to right, rgba(196,152,88,0.45), transparent)" }} />
+          </div>
           </div>
         </div>
       </motion.div>

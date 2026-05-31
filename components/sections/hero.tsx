@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import { motion } from "motion/react"
 import { siteConfig } from "@/content/site"
@@ -11,7 +11,25 @@ const TAGLINE     = "A Little Piece of Heaven"
 
 export function Hero() {
   const [mounted, setMounted] = useState(false)
+  const videoRef = useRef<HTMLVideoElement>(null)
+
   useEffect(() => { setMounted(true) }, [])
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const sync = () => {
+      if (mq.matches) {
+        video.pause()
+      } else {
+        video.play().catch(() => {})
+      }
+    }
+    sync()
+    mq.addEventListener("change", sync)
+    return () => mq.removeEventListener("change", sync)
+  }, [])
 
   const parts      = siteConfig.couple.child.trim().split(" ")
   const givenName  = parts[0]
@@ -23,6 +41,31 @@ export function Hero() {
       className="relative min-h-screen flex items-center justify-center overflow-hidden"
       style={{ backgroundColor: "#FFFFFF" }}
     >
+      {/* ── Subtle sky video background ── */}
+      <div
+        className="absolute inset-0 overflow-hidden pointer-events-none motion-reduce:hidden"
+        aria-hidden
+      >
+        <video
+          ref={videoRef}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          className="absolute inset-0 h-full w-full object-cover opacity-[0.26] sm:opacity-[0.30]"
+        >
+          <source src="/decoration/background.mp4" type="video/mp4" />
+        </video>
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.38) 45%, rgba(255,255,255,0.48) 100%)",
+          }}
+        />
+      </div>
+
       {/* ── Center spotlight — matching Hero ── */}
       <div className="absolute inset-0 pointer-events-none" style={{
         background: "radial-gradient(ellipse 72% 65% at 50% 48%, rgba(255,255,255,0.68) 0%, transparent 72%)",
@@ -55,10 +98,10 @@ export function Hero() {
         ))}
 
       {/* ── Corner floral decorations (kept) ── */}
-      <Image src="/decoration/left-top-removebg-preview.png"   alt="" width={280} height={280} className="absolute top-0 left-0 pointer-events-none select-none w-28 sm:w-40 md:w-52 lg:w-60" aria-hidden priority />
-      <Image src="/decoration/right-top-removebg-preview.png"  alt="" width={280} height={280} className="absolute top-0 right-0 pointer-events-none select-none w-28 sm:w-40 md:w-52 lg:w-60" aria-hidden priority />
-      <Image src="/decoration/bottom-left-removebg-preview.png"  alt="" width={280} height={280} className="absolute bottom-0 left-0 pointer-events-none select-none w-28 sm:w-40 md:w-52 lg:w-60" aria-hidden />
-      <Image src="/decoration/bottom-right-removebg-preview.png" alt="" width={280} height={280} className="absolute bottom-0 right-0 pointer-events-none select-none w-28 sm:w-40 md:w-52 lg:w-60" aria-hidden />
+      <Image src="/decoration/left-top.png"   alt="" width={280} height={280} className="absolute top-0 left-0 pointer-events-none select-none w-28 sm:w-40 md:w-52 lg:w-60" aria-hidden priority />
+      <Image src="/decoration/right-top.png"  alt="" width={280} height={280} className="absolute top-0 right-0 pointer-events-none select-none w-28 sm:w-40 md:w-52 lg:w-60" aria-hidden priority />
+      <Image src="/decoration/left-bottom.png"  alt="" width={280} height={280} className="absolute bottom-0 left-0 pointer-events-none select-none w-28 sm:w-40 md:w-52 lg:w-60" aria-hidden />
+      <Image src="/decoration/right-bottom.png" alt="" width={280} height={280} className="absolute bottom-0 right-0 pointer-events-none select-none w-28 sm:w-40 md:w-52 lg:w-60" aria-hidden />
 
       {/* ── Main content ── */}
       <div className="relative z-10 flex flex-col items-center text-center w-full max-w-sm mx-auto px-6 py-20 sm:py-24">
@@ -162,7 +205,7 @@ export function Hero() {
             marginTop: "clamp(0.2rem,0.8vw,0.5rem)",
             filter: "drop-shadow(0 2px 6px rgba(196,152,88,0.16))",
           }}>
-            Galardo
+            Bautista
           </div>
         </motion.div>
 

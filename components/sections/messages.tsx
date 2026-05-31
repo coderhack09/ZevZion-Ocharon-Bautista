@@ -231,8 +231,8 @@ function MessageForm({ onSuccess, onMessageSent }: MessageFormProps) {
                   onChange={(e) => { if (e.target.value.length <= 500) setMessageValue(e.target.value) }}
                   onFocus={() => setFocusedField("message")}
                   onBlur={() => setFocusedField(null)}
-                  placeholder="Share a prayer, a wish, or words of love for Kaezar Isaiahnuel..."
-                  className="msg-textarea w-full border rounded-xl min-h-[90px] sm:min-h-[110px] text-xs sm:text-sm resize-none bg-white/70 transition-all duration-300 shadow-sm py-3 px-4"
+                  placeholder={`Share a prayer, a wish, or words of love for ${siteConfig.couple.child.trim().split(" ")[0]}...`}
+                  className="msg-textarea w-full border ro`unded-xl min-h-[90px] sm:min-h-[110px] text-xs sm:text-sm resize-none bg-white/70 transition-all duration-300 shadow-sm py-3 px-4"
                   style={{
                     fontFamily: '"Fahkwang", sans-serif',
                     color: DARK_NAVY,
@@ -325,10 +325,10 @@ export function Messages() {
 
       {/* ── Corner floral decorations ── */}
       <div className="absolute inset-0 pointer-events-none z-[1]" aria-hidden>
-        <Image src="/decoration/left-top-removebg-preview.png"    alt="" width={200} height={200} className="absolute top-0 left-0  w-auto h-auto max-w-[100px] sm:max-w-[145px] md:max-w-[190px] opacity-40" />
-        <Image src="/decoration/right-top-removebg-preview.png"   alt="" width={200} height={200} className="absolute top-0 right-0 w-auto h-auto max-w-[100px] sm:max-w-[145px] md:max-w-[190px] opacity-40" />
-        <Image src="/decoration/bottom-left-removebg-preview.png"  alt="" width={200} height={200} className="absolute bottom-0 left-0  w-auto h-auto max-w-[100px] sm:max-w-[145px] md:max-w-[190px] opacity-40" />
-        <Image src="/decoration/bottom-right-removebg-preview.png" alt="" width={200} height={200} className="absolute bottom-0 right-0 w-auto h-auto max-w-[100px] sm:max-w-[145px] md:max-w-[190px] opacity-40" />
+      <Image src="/decoration/left-top.png"   alt="" width={280} height={280} className="absolute top-0 left-0 pointer-events-none select-none w-28 sm:w-40 md:w-52 lg:w-60" aria-hidden priority />
+      <Image src="/decoration/right-top.png"  alt="" width={280} height={280} className="absolute top-0 right-0 pointer-events-none select-none w-28 sm:w-40 md:w-52 lg:w-60" aria-hidden priority />
+      <Image src="/decoration/left-bottom.png"  alt="" width={280} height={280} className="absolute bottom-0 left-0 pointer-events-none select-none w-28 sm:w-40 md:w-52 lg:w-60" aria-hidden />
+      <Image src="/decoration/right-bottom.png" alt="" width={280} height={280} className="absolute bottom-0 right-0 pointer-events-none select-none w-28 sm:w-40 md:w-52 lg:w-60" aria-hidden />
       </div>
 
       {/* ── Section header — aligned with entourage ── */}
@@ -343,7 +343,7 @@ export function Messages() {
               marginBottom: "0.4rem",
               paddingRight: "0.40em",
             }}>
-              Blessings for Kaezar Isaiahnuel
+              Blessings for {siteConfig.couple.child.trim().split(" ")[0]}
             </p>
 
             <OrnamentDivider />
@@ -369,7 +369,7 @@ export function Messages() {
               maxWidth: "32rem",
               margin: "0.75rem auto 0",
             }}>
-              Leave a short note or a prayer. Every blessing becomes part of Kaezar&apos;s forever story.
+              Leave a short note or a prayer. Every blessing becomes part of {siteConfig.couple.child.trim().split(" ")[0]}'s forever story.
             </p>
       </div>
 

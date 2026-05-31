@@ -104,7 +104,6 @@ export function Navbar() {
                 style={{
                   width: "100%", height: "100%",
                   objectFit: "contain",
-                  filter: "brightness(0) sepia(1) saturate(0.18) brightness(1.35)",
                   opacity: 0.88,
                 }}
               />
