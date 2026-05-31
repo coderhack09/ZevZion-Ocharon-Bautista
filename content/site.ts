@@ -12,14 +12,14 @@ export const siteConfig = {
   },
   googleAPI:{
     messageForm: "https://docs.google.com/forms/d/e/1FAIpQLSdXyTdUlgHciCjucZb9WWMGfa016o4QDefY4rYLGCAZpbLDmQ/formResponse", //done
-    message: "https://script.google.com/macros/s/AKfycbySmBAbDJxdKkOZgZmyXeLFUAFXwIvSaS977jpXpln55QqEFgB_JMQ4dYnUcoju6_61/exec", 
-    guestList: "https://script.google.com/macros/s/AKfycbwmdvcrI3ncACz2Q4o3nJ_ID0k1SzypIoTNy1kpoIxHazv_U_LrWc0y0lFfJNaBWDLs/exec",  
-    guestRequest: "https://script.google.com/macros/s/AKfycbzjdlkPc7YbvE61eVpHJLfEQOHzk5XvMUdybT7FBu6TSeWXHQbUYOaq3IKgf3RxFYsJ/exec",  
-    entourage: "https://script.google.com/macros/s/AKfycby5xxc-ROzVmY0H3XzTeocqhHKWqbEJ2ztAqSWq3pFGR6WeP2UxUdSCDQcGPV1GDOkS/exec", 
-    sponsors: "https://script.google.com/macros/s/AKfycbyUQ0oKOH_krrt7fAhS-sTZtz3xCqeaPNPblKRbiY002yC_UGeIpqT5f4jOAOen0ahc/exec",  
-    weddingDetails: "https://script.google.com/macros/s/AKfycbzTqnFT9QwM1erY_wU2AgPBds0IZ87RLM-srVgIBqhlbEuYl9o4eONgqxqj2TCb9hYV/exec",  
+    message: "https://script.google.com/macros/s/AKfycbyFq15XDyeknMMuyNbi7XPMATMqoZcFeUkejPPgdHOc_Im8HwM8fl-O3_CKe8sg8hT7/exec", //done
+    guestList: "https://script.google.com/macros/s/AKfycbx9INn3YfuXaquELIi2q6L1l4wU7aXFTZeNdPOEnWFtDIvkqrfW1Tawge9MGg8_mrMd/exec",  //done
+    guestRequest: "https://script.google.com/macros/s/AKfycbya6c8RaZ5ycr2hT1wU8kyA20Ou-XtBygATGrplkOWdV-w3_ICCobkzhK0rD6Il8KZd/exec",  //done
+    entourage: "https://script.google.com/macros/s/AKfycbwZYoClIEuMwVZ-V6hGyPkyALS5yzk4q08XbT497lbMB9eE-HT0x8BTtr5j7wj96ss1/exec", //done
+    sponsors: "https://script.google.com/macros/s/AKfycbxuZ4saYv_2SXMArGaC8pKWve69DivPLgTjJblxVJBvYVutImNwnsdo0UKYtbGZSA/exec",  //done
+    weddingDetails: "https://script.google.com/macros/s/AKfycbyOArJw00pNWhZw88TM0RTudoIEORqgIsHXneGaCFvR0T5CvCoL9EjrtfRP0mL9dkGX/exec",  
 ////google share 
-    googleShare: "https://docs.google.com/spreadsheets/d/1SBfQNHq4k9d3QlsDpjUa1SxSSHEm-ZG2fwcvCZA3w5I/edit?usp=sharing", 
+    googleShare: "https://docs.google.com/spreadsheets/d/1pZgnYhIlTcV_3gNz5aRbUgP95vm8RaHnG3ylkvnXzHA/edit?usp=sharing", 
   },
   wedding: {
     date: "August 29, 2026",
@@ -125,7 +125,7 @@ Now, as they prepare to say yes before God and the people they love most, Cather
     secondary: "#F5F5DC",
   },
   snapShare: {
-    googleDriveLink: "https://drive.google.com/drive/folders/1afJ-_8usKnZq41lE9GKq3H-fh5Hb_BxH?usp=sharing",
+    googleDriveLink: "https://drive.google.com/drive/folders/1aq9WlY-Dp2Gu_5_lB9yi-_MoIgNkOT4u?usp=sharing",
     hashtag: ["#ZevZionChristening","#ZevZionChristeningCelebration"],
     instructions: "Please scan this QR Code, create a folder with your name and upload the photos and videos you have taken during our wedding reception. We are delighted to see your snaps too!",
   },
